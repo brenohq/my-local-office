@@ -29,6 +29,9 @@ export function OfficeCanvas({ onBoss }: { onBoss: () => void }) {
       parent: host.current!,
       banner: false,
       antialias: true,
+      // A cena não toca som. Com o áudio ligado o Phaser cria um AudioContext e toca um trecho mudo no primeiro
+      // clique, e o WebKitGTK registra isso como player no MPRIS ("Unknown title" na barra do sistema do Linux).
+      audio: { noAudio: true },
       scale: { mode: Phaser.Scale.RESIZE, width: '100%', height: '100%' },
       scene,
     });
